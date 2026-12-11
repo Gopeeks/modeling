@@ -55,22 +55,13 @@
       box-shadow: 0 24px 80px rgba(0,0,0,0.18);
     }
 
-    /* ── Page 1: header + hero ── */
-    .sheet-1 {
+    /* ── Single page: header + 2×2 gallery + measurements ── */
+    .sheet-single {
       height: 11in;
-      padding: 0.55in 0.55in 0.5in;
+      padding: 0.5in 0.5in 0.4in;
       display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 0.26in;
-    }
-
-    /* ── Page 2: gallery + measurements ── */
-    .sheet-2 {
-      height: 11in;
-      padding: 0.55in 0.55in 0.5in;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      gap: 0.26in;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 0.22in;
     }
 
     /* ── Header ── */
@@ -111,26 +102,13 @@
       text-decoration: none;
     }
 
-    /* ── Hero photo (page 1) ── */
-    .hero-photo {
-      border: 1px solid var(--line);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     /* ── Gallery (page 2) ── */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
       gap: 0.16in;
+      min-height: 0;
     }
 
     .gallery figure {
@@ -139,11 +117,18 @@
       border: 1px solid var(--line);
       overflow: hidden;
       position: relative;
+      min-height: 0;
+    }
+
+    .gallery .photo-frame {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     .gallery img {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      height: 100%;
       object-fit: cover;
       display: block;
       background: #ece8e0;
@@ -218,6 +203,7 @@
     }
     .dev-controls.is-expanded .dev-controls-panel { display: grid; }
     .dev-control { display: grid; gap: 0.2rem; }
+    .dev-zoom-range { width: 100%; accent-color: #c9a96e; cursor: pointer; }
     .dev-control span {
       color: rgba(245,240,235,0.72);
       font-size: 0.5rem;
@@ -293,9 +279,7 @@
     }
     .dev-save-status.visible { opacity: 1; transform: translateY(0); }
 
-    body.comp-crop-mode .hero-photo,
     body.comp-crop-mode .gallery figure { cursor: crosshair; }
-    body.comp-crop-mode .hero-photo.crop-selected,
     body.comp-crop-mode .gallery figure.crop-selected { outline: 2px solid #c9a96e; cursor: crosshair; }
     body.comp-dragging,
     body.comp-dragging * { cursor: grabbing !important; }
@@ -362,9 +346,9 @@
       body { padding: 1.5rem; gap: 1.5rem; }
       .print-btn { top: 1rem; right: 1rem; }
       .sheet { width: min(8.5in, 100%); height: auto; }
-      .sheet-1 { padding: 0.4in; grid-template-rows: auto auto; gap: 0.2in; }
-      .sheet-2 { padding: 0.4in; grid-template-rows: auto auto; gap: 0.2in; }
-      .hero-photo { aspect-ratio: 2/3; }
+      .sheet-single { padding: 0.4in; grid-template-rows: auto auto auto; gap: 0.2in; }
+      .gallery { grid-template-rows: auto auto; }
+      .gallery img { aspect-ratio: 4 / 5; height: auto; }
       .measurements { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -385,17 +369,10 @@
         box-shadow: 0 2px 16px rgba(0,0,0,0.10);
       }
 
-      .sheet-1 {
-        padding: 1.5rem 1.25rem 1.5rem;
-        grid-template-rows: auto auto;
-        gap: 1.25rem;
-      }
-
-      .sheet-2 {
+      .sheet-single {
         padding: 1.5rem 1.25rem 2.5rem;
-        grid-template-rows: auto auto;
+        grid-template-rows: auto auto auto;
         gap: 1.25rem;
-        margin-top: 1rem;
       }
 
       .header {
@@ -428,17 +405,13 @@
         text-underline-offset: 2px;
       }
 
-      .hero-photo {
-        aspect-ratio: 3/4;
-        height: auto;
-      }
-
       .gallery {
         gap: 0.5rem;
       }
 
       .gallery img {
         aspect-ratio: 3/4;
+        height: auto;
       }
 
       .measurements {
@@ -469,7 +442,6 @@
       .comp-photo-select,
       #comp-zoom-overlay { display: none !important; }
       .sheet { box-shadow: none; width: 8.5in; height: 11in; }
-      .sheet-1 { page-break-after: always; }
       @page { size: 8.5in 11in; margin: 0; }
     }
   </style>
@@ -477,8 +449,8 @@
 <body>
   <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
 
-  <!-- PAGE 1: Header + Hero -->
-  <main class="sheet sheet-1">
+  <!-- Single page: header + 4 photos + measurements -->
+  <main class="sheet sheet-single">
     <header class="header">
       <div class="name-block">
         <h1 id="comp-name"></h1>
@@ -491,13 +463,6 @@
       </div>
     </header>
 
-    <section class="hero-photo" id="hero-photo">
-      <img id="hero-img" src="" alt="">
-    </section>
-  </main>
-
-  <!-- PAGE 2: Gallery + Measurements -->
-  <main class="sheet sheet-2">
     <section class="gallery" id="comp-gallery"></section>
 
     <section class="measurements">
@@ -536,8 +501,8 @@
     </section>
   </main>
 
-  <script src="config.js"></script>
-  <script src="comp-layout.js"></script>
-  <script src="comp-card.js"></script>
+  <script src="config.js?v=20261210-1"></script>
+  <script src="comp-layout.js?v=20261210-1"></script>
+  <script src="comp-card.js?v=20261210-1"></script>
 </body>
 </html>

@@ -30,13 +30,8 @@ PORT = 5500
 
 
 def build_comp_layout_source(payload):
-    hero_pos   = payload.get('heroPos')
-    hero_image = payload.get('heroImage')
     photo_positions = payload.get('photoPositions', {})
     photo_files     = payload.get('photoFiles', {})
-
-    def clean_str(v):
-        return v.strip() if isinstance(v, str) and v.strip() else None
 
     def clean_dict(d):
         return {
@@ -45,11 +40,15 @@ def build_comp_layout_source(payload):
             if str(k).isdigit() and isinstance(v, str) and v.strip()
         }
 
+    photo_zooms = {}
+    for k, v in (payload.get('photoZooms') or {}).items():
+        if str(k).isdigit() and isinstance(v, (int, float)):
+            photo_zooms[str(int(k))] = round(min(max(float(v), 1.0), 3.0), 2)
+
     export_payload = {
-        'heroPos':        clean_str(hero_pos),
-        'heroImage':      clean_str(hero_image),
         'photoPositions': clean_dict(photo_positions),
         'photoFiles':     clean_dict(photo_files),
+        'photoZooms':     photo_zooms,
     }
 
     return "window.COMP_LAYOUT = " + json.dumps(export_payload, indent=2) + ";\n"
@@ -77,6 +76,12 @@ def build_grid_layout_source(payload):
     }
 
     return "window.GRID_LAYOUT = " + json.dumps(export_payload, indent=2) + ";\n"
+
+
+class NoCacheStaticFileHandler(web.StaticFileHandler):
+    """Serve files with caching disabled so edits always show on reload."""
+    def set_extra_headers(self, path):
+        self.set_header('Cache-Control', 'no-store, must-revalidate')
 
 
 class CompLayoutSaveHandler(web.RequestHandler):
@@ -169,7 +174,7 @@ def main():
             (r'/livereload', LiveReloadHandler),
             (r'/forcereload', ForceReloadHandler),
             (r'/livereload.js', LiveReloadJSHandler),
-            (r'/(.*)', web.StaticFileHandler, {
+            (r'/(.*)', NoCacheStaticFileHandler, {
                 'path': str(ROOT),
                 'default_filename': 'index.html',
             }),

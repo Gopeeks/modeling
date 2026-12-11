@@ -54,7 +54,7 @@ contact_heading:
 contact_body:
   Available for editorial, commercial, and artistic collaborations.
 
-email:     hello@gopika.com
+email:     gopiikanaiir@gmail.com
 
 instagram: https://instagram.com/gopeeks
 linkedin:  https://linkedin.com/in/yourhandle

@@ -2,3 +2,4 @@ gopika-portfolio/
 original-res-photos/
 .DS_Store
 __pycache__/
+.claude/

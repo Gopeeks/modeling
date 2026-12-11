@@ -78,7 +78,7 @@ const SITE = {
   // ── Contact section
   contactHeading: ["Let's Connect"],
   contactBody: "Available for editorial, commercial, and artistic collaborations.",
-  email:     "contact@gopikanair.co",
+  email:     "gopiikanaiir@gmail.com",
   instagram: "https://instagram.com/gopeeks",
   linkedin:  "https://linkedin.com/in/yourhandle",
 
@@ -88,25 +88,19 @@ const SITE = {
   // ── Footer
   footerText: `© ${new Date().getFullYear()} Gopika Nair. All rights reserved.`,
 
-  // ── Comp card
-  compHeroImage: "photos/comp/hero_PGN_6062.jpg",
-  compHeroPos:   "57% 0%",
+  // ── Comp card (single page, 2×2 grid)
   compPhotoPool: [
-    "photos/comp/IMG_3468.jpg",
-    "photos/comp/IMG_3469.jpg",
-    "photos/comp/IMG_3470.jpg",
-    "photos/comp/IMG_3474.jpg",
-    "photos/comp/IMG_3475.jpg",
-    "photos/comp/IMG_3476.jpg",
-    "photos/comp/IMG_3477.jpg",
-    "photos/comp/IMG_3478.jpg",
-    "photos/comp/IMG_3483.jpg",
+    "photos/comp/DSC00467.jpg",
+    "photos/comp/DSC00475.jpg",
+    "photos/comp/DSC00510.jpg",
+    "photos/comp/DSC00510_crop.jpg",
+    "photos/comp/DSC00521.jpg",
   ],
   compPhotos: [
-    { file: "photos/comp/IMG_3470.jpg", pos: "center center" },
-    { file: "photos/comp/IMG_3475.jpg", pos: "center center" },
-    { file: "photos/comp/IMG_3483.jpg", pos: "center center" },
-    { file: "photos/comp/IMG_3477.jpg", pos: "center center" },
+    { file: "photos/comp/DSC00467.jpg", pos: "50% 55%" },
+    { file: "photos/comp/DSC00510_crop.jpg", pos: "50% 50%" },
+    { file: "photos/comp/DSC00521.jpg", pos: "50% 100%" },
+    { file: "photos/comp/DSC00475.jpg", pos: "50% 50%" },
   ],
 
   // ── Portfolio images

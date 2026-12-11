@@ -2,7 +2,6 @@
 
 const isDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 const COMP_SAVE_URL = '/save-comp-layout';
-const HERO = -1; // sentinel index for the hero photo
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -24,11 +23,14 @@ function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 // ── State ─────────────────────────────────────────────────────────────────────
 
-let draftPos   = {}; // objectPosition for each slot (HERO or 0–N)
+let draftPos   = {}; // objectPosition for each slot (0–3)
 let draftFiles = {}; // file path for each slot
+let draftZoom  = {}; // zoom level for each slot (1 = fit, up to 3)
 
-let expandedIndex   = null; // which slot has edit panel open (HERO | 0..N | null)
-let selectedIndex   = null; // which slot is selected for drag (HERO | 0..N | null)
+const ZOOM_MIN = 1, ZOOM_MAX = 3;
+
+let expandedIndex   = null; // which slot has edit panel open (0..N | null)
+let selectedIndex   = null; // which slot is selected for drag (0..N | null)
 let isCropModeEnabled = false;
 let activeDrag      = null;
 let zoomIndex       = null;
@@ -36,15 +38,14 @@ let suppressNextClick = false;
 
 function initDraftPositions() {
   const layout = window.COMP_LAYOUT || {};
-  draftPos[HERO] = layout.heroPos || SITE.compHeroPos || '57% 0%';
   (SITE.compPhotos || []).forEach((p, i) => {
     draftPos[i] = layout.photoPositions?.[String(i)] || p.pos || '50% 50%';
+    draftZoom[i] = clamp(Number(layout.photoZooms?.[String(i)] || p.zoom || 1), ZOOM_MIN, ZOOM_MAX);
   });
 }
 
 function initDraftFiles() {
   const layout = window.COMP_LAYOUT || {};
-  draftFiles[HERO] = layout.heroImage || SITE.compHeroImage || '';
   (SITE.compPhotos || []).forEach((p, i) => {
     draftFiles[i] = layout.photoFiles?.[String(i)] || p.file || '';
   });
@@ -60,32 +61,46 @@ function getPhotoPool() {
 }
 
 function allIndices() {
-  return [HERO, ...(SITE.compPhotos || []).map((_, i) => i)];
+  return (SITE.compPhotos || []).map((_, i) => i);
 }
 
 // ── DOM helpers ───────────────────────────────────────────────────────────────
 
 function getContainer(index) {
-  if (index === HERO) return document.getElementById('hero-photo');
   return document.querySelector(`.gallery figure[data-comp-index="${index}"]`);
 }
 
+function styleImg(img, index) {
+  const pos = draftPos[index] || '50% 50%';
+  const z = draftZoom[index] || 1;
+  img.style.objectPosition = pos;
+  img.style.transformOrigin = pos;
+  img.style.transform = z > 1 ? `scale(${z})` : '';
+}
+
 function applyPos(index) {
-  const pos = draftPos[index];
   const img = getContainer(index)?.querySelector('img');
-  if (img) img.style.objectPosition = pos;
+  if (img) styleImg(img, index);
   if (zoomIndex === index) {
     const zi = document.getElementById('comp-zoom-img');
-    if (zi) zi.style.objectPosition = pos;
+    if (zi) styleImg(zi, index);
   }
+  const slider = getContainer(index)?.querySelector('.dev-zoom-range');
+  if (slider && Number(slider.value) !== draftZoom[index]) slider.value = draftZoom[index];
+}
+
+function setZoom(index, z) {
+  draftZoom[index] = Math.round(clamp(z, ZOOM_MIN, ZOOM_MAX) * 100) / 100;
+  applyPos(index);
+  updateDevLabel(index);
 }
 
 // ── Dev controls HTML ─────────────────────────────────────────────────────────
 
 function getLabelText(index) {
   const file = (draftFiles[index] || '').split('/').pop();
-  const prefix = index === HERO ? 'hero' : `#${index}`;
-  return `${prefix} · ${file} · ${draftPos[index]}`;
+  const z = draftZoom[index] || 1;
+  return `#${index} · ${file} · ${draftPos[index]}${z > 1 ? ` · ${z}×` : ''}`;
 }
 
 function buildImageOptions(index) {
@@ -103,8 +118,8 @@ function buildDevControlsHTML(index) {
   const isExpanded = expandedIndex === index;
   const isSelected = selectedIndex === index;
   const cropMessage = isCropModeEnabled
-    ? (isSelected ? 'Drag image to reposition' : 'Click image to select for crop')
-    : 'Open crop mode to adjust framing';
+    ? (isSelected ? 'Drag to move · scroll or slider to zoom' : 'Click the photo to select it')
+    : 'Turn on Crop Mode to drag the photo';
   return `
     <div class="dev-controls ${isExpanded ? 'is-expanded' : ''}" data-comp-index="${index}">
       <button type="button" class="dev-expand-btn" data-comp-index="${index}">
@@ -117,6 +132,10 @@ function buildDevControlsHTML(index) {
           <select class="dev-select" data-control="image" data-comp-index="${index}">
             ${buildImageOptions(index)}
           </select>
+        </label>
+        <label class="dev-control">
+          <span>Zoom</span>
+          <input type="range" class="dev-zoom-range" data-comp-index="${index}" min="${ZOOM_MIN}" max="${ZOOM_MAX}" step="0.01" value="${draftZoom[index] || 1}">
         </label>
         <div class="dev-crop-hint">${cropMessage}</div>
         <button type="button" class="dev-zoom-btn" data-comp-index="${index}">Zoom In</button>
@@ -141,8 +160,8 @@ function updateDevControlMessages() {
     if (!hint) return;
     const isSelected = selectedIndex === index;
     hint.textContent = isCropModeEnabled
-      ? (isSelected ? 'Drag image to reposition' : 'Click image to select for crop')
-      : 'Open crop mode to adjust framing';
+      ? (isSelected ? 'Drag to move · scroll or slider to zoom' : 'Click the photo to select it')
+      : 'Turn on Crop Mode to drag the photo';
   });
 }
 
@@ -198,14 +217,9 @@ function setCropMode(enabled) {
 function startCropDrag(event) {
   if (!isDev || !isCropModeEnabled) return false;
 
-  let index = null;
-  if (event.target.closest('#hero-photo')) index = HERO;
-  else {
-    const fig = event.target.closest('.gallery figure[data-comp-index]');
-    if (fig) index = parseInt(fig.dataset.compIndex, 10);
-  }
-  if (index === null) return false;
-  if (expandedIndex !== index) return false; // panel must be open
+  const fig = event.target.closest('.gallery figure[data-comp-index]');
+  if (!fig) return false;
+  const index = parseInt(fig.dataset.compIndex, 10);
 
   // If not yet selected for this slot, select it on click (no drag)
   if (selectedIndex !== index) {
@@ -273,7 +287,7 @@ function openZoom(index) {
     if (r.width > 0 && r.height > 0) container.style.aspectRatio = `${r.width} / ${r.height}`;
   }
   img.src = draftFiles[index] || '';
-  img.style.objectPosition = draftPos[index] || '50% 50%';
+  styleImg(img, index);
   overlay.classList.add('visible');
 }
 
@@ -286,10 +300,9 @@ function closeZoom() {
 
 async function saveCompLayout() {
   const payload = {
-    heroPos:   draftPos[HERO],
-    heroImage: draftFiles[HERO],
     photoPositions: Object.fromEntries((SITE.compPhotos || []).map((_, i) => [String(i), draftPos[i]])),
     photoFiles:     Object.fromEntries((SITE.compPhotos || []).map((_, i) => [String(i), draftFiles[i]])),
+    photoZooms:     Object.fromEntries((SITE.compPhotos || []).map((_, i) => [String(i), draftZoom[i] || 1])),
   };
   try {
     const res = await fetch(COMP_SAVE_URL, {
@@ -336,22 +349,6 @@ function renderMeasurements() {
   });
 }
 
-function renderHero() {
-  const img = document.getElementById('hero-img');
-  if (!img) return;
-  img.src = draftFiles[HERO] || '';
-  img.alt = `${SITE.name || ''} front-facing portrait`;
-  img.style.objectPosition = draftPos[HERO];
-
-  if (isDev) {
-    const section = document.getElementById('hero-photo');
-    if (section) {
-      section.querySelector('.dev-controls')?.remove();
-      section.insertAdjacentHTML('afterbegin', buildDevControlsHTML(HERO));
-    }
-  }
-}
-
 function renderGallery() {
   const gallery = document.getElementById('comp-gallery');
   if (!gallery) return;
@@ -362,8 +359,11 @@ function renderGallery() {
     const img = document.createElement('img');
     img.src = draftFiles[i] || photo.file;
     img.alt = `${SITE.name || ''} comp photo ${i + 1}`;
-    img.style.objectPosition = draftPos[i];
-    figure.appendChild(img);
+    styleImg(img, i);
+    const frame = document.createElement('div');
+    frame.className = 'photo-frame';
+    frame.appendChild(img);
+    figure.appendChild(frame);
     if (isDev) figure.insertAdjacentHTML('afterbegin', buildDevControlsHTML(i));
     gallery.appendChild(figure);
   });
@@ -465,13 +465,9 @@ function renderDevUI() {
 
     // Image click to select for crop
     if (isCropModeEnabled) {
-      let index = null;
-      if (e.target.closest('#hero-photo')) index = HERO;
-      else {
-        const fig = e.target.closest('.gallery figure[data-comp-index]');
-        if (fig) index = parseInt(fig.dataset.compIndex, 10);
-      }
-      if (index !== null && expandedIndex === index) {
+      const fig = e.target.closest('.gallery figure[data-comp-index]');
+      const index = fig ? parseInt(fig.dataset.compIndex, 10) : null;
+      if (index !== null) {
         selectedIndex = index;
         syncCropSelection();
         updateDevControlMessages();
@@ -496,17 +492,37 @@ function renderDevUI() {
     const newFile = select.value;
     draftFiles[index] = newFile;
     draftPos[index] = '50% 50%';
+    draftZoom[index] = 1;
     const img = getContainer(index)?.querySelector('img');
-    if (img) { img.src = newFile; img.style.objectPosition = '50% 50%'; }
+    if (img) img.src = newFile;
     if (zoomIndex === index) {
       const zi = document.getElementById('comp-zoom-img');
-      if (zi) { zi.src = newFile; zi.style.objectPosition = '50% 50%'; }
+      if (zi) zi.src = newFile;
     }
+    applyPos(index);
     updateDevLabel(index);
     // Rebuild options to reflect new selection
     const sel = getContainer(index)?.querySelector('.dev-select[data-control="image"]');
     if (sel) sel.innerHTML = buildImageOptions(index);
   });
+
+  // Zoom slider
+  document.addEventListener('input', e => {
+    const range = e.target.closest('.dev-zoom-range[data-comp-index]');
+    if (!range) return;
+    setZoom(Number(range.dataset.compIndex), Number(range.value));
+  });
+
+  // Scroll wheel zooms the selected photo in crop mode
+  document.addEventListener('wheel', e => {
+    if (!isCropModeEnabled || selectedIndex === null) return;
+    const fig = e.target.closest('.gallery figure[data-comp-index]');
+    const overZoom = zoomIndex === selectedIndex && e.target.closest('#comp-zoom-container');
+    if (!overZoom && (!fig || Number(fig.dataset.compIndex) !== selectedIndex)) return;
+    if (e.target.closest('.dev-controls')) return;
+    e.preventDefault();
+    setZoom(selectedIndex, (draftZoom[selectedIndex] || 1) * Math.exp(-e.deltaY * 0.002));
+  }, { passive: false });
 
   // Pointer drag handlers
   document.addEventListener('pointerdown', e => {
@@ -523,7 +539,6 @@ function renderDevUI() {
 initDraftPositions();
 initDraftFiles();
 renderHeader();
-renderHero();
 renderGallery();
 renderMeasurements();
 renderDevUI();
