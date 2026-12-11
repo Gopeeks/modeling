@@ -62,6 +62,8 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
+  --cols: 4;
+  --g: 6px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense; /* lets a single photo fill a gap left by a wide one */
   gap: 6px;
@@ -91,10 +93,53 @@
 .digitals-grid figure:hover img { transform: scale(1.02); }
 .digitals-grid figure:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* With 3+ columns a wide tile always shares its row with upright ones: take their height exactly */
+/* Wide and full-row tiles take their row's height exactly; the photo never sets it */
+.digitals-grid figure.wide img,
+.digitals-grid figure.row img { position: absolute; inset: 0; }
 @media (min-width: 769px) {
+  /* with 3+ columns a wide tile shares its row with uprights: take their height */
   .digitals-grid figure.wide { aspect-ratio: auto; }
 }
+
+/* A close-up upright stretched across 2 columns: keep the face in frame */
+.digitals-grid figure.stretch img { object-position: center 22%; }
+.digitals-grid figure.hidden-fill { display: none; }
+/* Row height is set by digitals.js; tiles just fill their cells */
+.digitals-grid.fixed-rows { column-gap: 0; }
+/* fine sub-columns: the gap between photos comes from margins instead */
+.digitals-grid.fixed-rows figure { aspect-ratio: auto; margin-inline: calc(var(--g) / 2); }
+/* A horizontal shot across a whole 3-column row */
+.digitals-grid figure.row {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+}
+
+/* Dev-only Arrange Mode (localhost) */
+.dev-arrange-btn {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 300;
+  padding: 0.6rem 0.9rem;
+  background: rgba(8,8,8,0.9); color: var(--white);
+  border: 1px solid rgba(201,169,110,0.5);
+  font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer;
+}
+.dev-arrange-btn.active { background: var(--gold); color: var(--black); }
+.dev-arrange-status {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 300;
+  padding: 0.5rem 0.8rem; background: rgba(8,8,8,0.9); color: var(--gold);
+  font-family: monospace; font-size: 0.75rem;
+  opacity: 0; transition: opacity 0.3s;
+}
+.dev-arrange-status.show { opacity: 1; }
+body.arranging .digitals-grid figure { cursor: grab; touch-action: none; user-select: none; }
+body.cropping .digitals-grid figure { cursor: move; touch-action: none; user-select: none; }
+body.cropping .digitals-grid figure img { transition: opacity 0.5s ease; transform: none !important; }
+body.cropping .digitals-grid figure:hover { outline: 2px solid var(--gold); outline-offset: -2px; }
+.dev-crop-btn { bottom: 64px !important; }
+body.arrange-dragging, body.arrange-dragging * { cursor: grabbing !important; }
+body.arranging .digitals-grid figure:hover img { transform: none; }
+.digitals-grid figure.dragging { opacity: 0.35; }
+.digitals-grid figure.drop-target { outline: 3px solid var(--gold); outline-offset: -3px; }
 
 /* Dev-only number labels (localhost), e.g. "#3 · DSC00473" */
 .digitals-grid .dev-label {
@@ -110,7 +155,7 @@
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-  .digitals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .digitals-grid { --cols: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .digitals-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -118,7 +163,7 @@
   .digitals-page #nav { padding: 0.8rem 1.5rem; backdrop-filter: none; }
   #digitals { padding: 6.5rem 1rem 5rem; }
   .digitals-header { margin-bottom: 2rem; padding: 0 0.5rem; }
-  .digitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .digitals-grid { --cols: 2; --g: 3px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
   .digitals-stats { gap: 1rem; }
   .digitals-stats dd { font-size: 1.25rem; }
   .digitals-grid figure:hover img { transform: none; }

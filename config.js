@@ -106,22 +106,14 @@ const SITE = {
   // ── Digitals page (digitals.html)
   // Order = display order. wide: true spans two columns (use for horizontal shots).
   digitals: [
-    { file: "photos/digitals/DSC00467.jpg" },
-    { file: "photos/digitals/DSC00470.jpg" },
-    { file: "photos/digitals/DSC00479.jpg", wide: true },
-    { file: "photos/digitals/DSC00490.jpg" },
-    { file: "photos/digitals/DSC00495.jpg" },
-    { file: "photos/digitals/DSC00516.jpg" },
-    { file: "photos/digitals/DSC00511.jpg" },
+    { file: "photos/digitals/DSC00479.jpg", wide: true, pos: "50% 52%" },
     { file: "photos/digitals/DSC00464.jpg" },
+    { file: "photos/digitals/DSC00495.jpg" },
     { file: "photos/digitals/DSC00486.jpg" },
-    { file: "photos/digitals/DSC00505.jpg" },
-    { file: "photos/digitals/DSC00506.jpg" },
-    { file: "photos/digitals/DSC00508.jpg" },
-    { file: "photos/digitals/DSC00509.jpg" },
-    { file: "photos/digitals/DSC00510.jpg" },
-    { file: "photos/digitals/DSC00519.jpg" },
+    { file: "photos/digitals/DSC00470.jpg", stretch: true },
     { file: "photos/digitals/DSC00521.jpg" },
+    { file: "photos/digitals/DSC00467.jpg", pos: "50% 0%" },
+    { file: "photos/digitals/DSC00490.jpg" },
   ],
 
   // ── Portfolio images

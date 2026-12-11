@@ -364,7 +364,10 @@ function renderGallery() {
     frame.className = 'photo-frame';
     frame.appendChild(img);
     figure.appendChild(frame);
-    if (isDev) figure.insertAdjacentHTML('afterbegin', buildDevControlsHTML(i));
+    if (isDev) {
+      figure.insertAdjacentHTML('afterbegin', buildDevControlsHTML(i));
+      figure.insertAdjacentHTML('beforeend', `<button type="button" class="dev-move-handle" data-comp-index="${i}" title="Drag onto another photo to swap them">⇄ Move</button>`);
+    }
     gallery.appendChild(figure);
   });
 }
@@ -523,6 +526,49 @@ function renderDevUI() {
     e.preventDefault();
     setZoom(selectedIndex, (draftZoom[selectedIndex] || 1) * Math.exp(-e.deltaY * 0.002));
   }, { passive: false });
+
+  // Crop Mode: drag a photo's "Move" handle onto another photo to swap them
+  let swapFrom = null;
+  const figAt = (x, y) => document.elementFromPoint(x, y)?.closest('.gallery figure[data-comp-index]');
+  const clearSwapTargets = () => document.querySelectorAll('.swap-target').forEach(f => f.classList.remove('swap-target'));
+  document.addEventListener('pointerdown', e => {
+    const handle = e.target.closest('.dev-move-handle');
+    if (!handle || !isCropModeEnabled) return;
+    swapFrom = Number(handle.dataset.compIndex);
+    getContainer(swapFrom)?.classList.add('swap-source');
+    document.body.classList.add('comp-dragging');
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('pointermove', e => {
+    if (swapFrom === null) return;
+    clearSwapTargets();
+    const over = figAt(e.clientX, e.clientY);
+    if (over && Number(over.dataset.compIndex) !== swapFrom) over.classList.add('swap-target');
+  });
+  document.addEventListener('pointerup', e => {
+    if (swapFrom === null) return;
+    const from = swapFrom;
+    swapFrom = null;
+    clearSwapTargets();
+    getContainer(from)?.classList.remove('swap-source');
+    document.body.classList.remove('comp-dragging');
+    const over = figAt(e.clientX, e.clientY);
+    const to = over ? Number(over.dataset.compIndex) : null;
+    if (to === null || to === from) return;
+    [draftFiles[from], draftFiles[to]] = [draftFiles[to], draftFiles[from]];
+    [draftPos[from], draftPos[to]] = [draftPos[to], draftPos[from]];
+    [draftZoom[from], draftZoom[to]] = [draftZoom[to], draftZoom[from]];
+    [from, to].forEach(i => {
+      const img = getContainer(i)?.querySelector('.photo-frame img');
+      if (img) img.src = draftFiles[i];
+      applyPos(i);
+      updateDevLabel(i);
+      const sel = getContainer(i)?.querySelector('.dev-select[data-control="image"]');
+      if (sel) sel.innerHTML = buildImageOptions(i);
+    });
+    saveCompLayout();
+  });
 
   // Pointer drag handlers
   document.addEventListener('pointerdown', e => {

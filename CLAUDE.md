@@ -63,6 +63,20 @@ Browser zoom softens photos, so for a final tight crop, cut the crop from the
 original in Downloads into a new file (e.g. `DSC00510_crop.jpg`) and set zoom back to 1.
 The current source photos have limited real detail, so keep crops gentle (≈1.35× max).
 
+### Digitals layout
+`digitals.js` keeps the photos in order and splits them into rows, every row
+one upright photo tall. Photos marked `wide: true` (landscape) or `stretch: true`
+(close-ups, cropped to face and shoulders) count as 2 columns. A row that comes up
+short is widened so some photos get an "in between" width; photos only ever get
+wider, never taller, and no row has a gap. On localhost, **Arrange Mode** (bottom-left button)
+lets you drag photos to new spots; each drop saves the order into `config.js` and
+`content.md` (via `/save-digitals-order` in `dev.py`).
+**Crop Mode** (the button above it) lets you drag inside a photo to choose which part
+shows; each drop saves that photo's `pos` into `config.js` (via `/save-digitals-pos`).
+
+On the comp card, in Crop Mode, drag a photo's **⇄ Move** handle onto another photo
+to swap them (saved to `comp-layout.js`).
+
 ### Cache-busting
 Pages load scripts/CSS with `?v=YYYYMMDD-N`. Bump it in `index.html`,
 `comp-card.html` and `digitals.html` whenever those files change, or returning

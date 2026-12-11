@@ -7,6 +7,7 @@ Usage:
 """
 
 import json
+import re
 import logging
 import threading
 import time
@@ -138,6 +139,78 @@ class GridLayoutSaveHandler(web.RequestHandler):
         self.finish()
 
 
+def reorder_block(text, block_re, order):
+    """Rewrite the lines of one list block in the order given (by photo file)."""
+    m = re.search(block_re, text, re.S)
+    if not m:
+        raise ValueError('photo list not found')
+    lines = [l for l in m.group(2).split('\n') if l.strip()]
+    by_file = {}
+    for line in lines:
+        f = re.search(r'photos/digitals/[^"\s`]+', line)
+        if f:
+            by_file[f.group(0)] = line
+    if sorted(by_file) != sorted(order):
+        raise ValueError('order does not match the photos in the file')
+    body = '\n'.join(by_file[f] for f in order)
+    return text[:m.start(2)] + body + text[m.end(2):]
+
+
+class DigitalsOrderSaveHandler(web.RequestHandler):
+    """Arrange Mode on the Digitals page: save the new order into config.js and content.md."""
+    def set_default_headers(self):
+        self.set_header('Cache-Control', 'no-store')
+
+    def post(self):
+        try:
+            order = escape.json_decode(self.request.body or b'{}').get('order') or []
+            config = ROOT / 'config.js'
+            config.write_text(reorder_block(config.read_text(encoding='utf-8'),
+                                            r'(  digitals: \[\n)(.*?)(\n  \],)', order), encoding='utf-8')
+            content = ROOT / 'content.md'
+            try:
+                content.write_text(reorder_block(content.read_text(encoding='utf-8'),
+                                                 r'(Shown in this order[^\n]*\n(?:[^\n]*\n)*?```\n)(.*?)(\n```)', order),
+                                   encoding='utf-8')
+            except ValueError:
+                pass  # content.md is a human-readable copy; config.js is what the site uses
+        except (ValueError, json.JSONDecodeError) as error:
+            self.set_status(400)
+            self.write({'error': str(error)})
+            return
+        self.set_status(204)
+        self.finish()
+
+
+class DigitalsPosSaveHandler(web.RequestHandler):
+    """Crop Mode on the Digitals page: save one photo's crop (pos) into config.js."""
+    def set_default_headers(self):
+        self.set_header('Cache-Control', 'no-store')
+
+    def post(self):
+        try:
+            data = escape.json_decode(self.request.body or b'{}')
+            file, pos = data.get('file', ''), data.get('pos', '')
+            if not re.fullmatch(r'photos/digitals/[\w.-]+', file) or not re.fullmatch(r'\d{1,3}% \d{1,3}%', pos):
+                raise ValueError('bad file or pos')
+            config = ROOT / 'config.js'
+            text = config.read_text(encoding='utf-8')
+            block = re.search(r'(  digitals: \[\n)(.*?)(\n  \],)', text, re.S)
+            line_re = re.compile(r'^(\s*\{ file: "' + re.escape(file) + r'")(.*?)( \},?)$', re.M)
+            m = line_re.search(block.group(2)) if block else None
+            if not m:
+                raise ValueError(f'{file} not found in config.js')
+            rest = re.sub(r', pos: "[^"]*"', '', m.group(2)) + f', pos: "{pos}"'
+            body = block.group(2)[:m.start()] + m.group(1) + rest + m.group(3) + block.group(2)[m.end():]
+            config.write_text(text[:block.start(2)] + body + text[block.end(2):], encoding='utf-8')
+        except (ValueError, json.JSONDecodeError) as error:
+            self.set_status(400)
+            self.write({'error': str(error)})
+            return
+        self.set_status(204)
+        self.finish()
+
+
 def build_live_script():
     return escape.utf8(
         '<script type="text/javascript">(function(){'
@@ -171,6 +244,8 @@ def main():
         handlers=[
             (r'/save-comp-layout', CompLayoutSaveHandler),
             (r'/save-grid-layout', GridLayoutSaveHandler),
+            (r'/save-digitals-order', DigitalsOrderSaveHandler),
+            (r'/save-digitals-pos', DigitalsPosSaveHandler),
             (r'/livereload', LiveReloadHandler),
             (r'/forcereload', ForceReloadHandler),
             (r'/livereload.js', LiveReloadJSHandler),

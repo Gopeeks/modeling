@@ -281,6 +281,26 @@
 
     body.comp-crop-mode .gallery figure { cursor: crosshair; }
     body.comp-crop-mode .gallery figure.crop-selected { outline: 2px solid #c9a96e; cursor: crosshair; }
+    .dev-move-handle {
+      display: none;
+      position: absolute;
+      left: 0.5rem; bottom: 0.5rem;
+      z-index: 5;
+      border: 1px solid rgba(201,169,110,0.6);
+      background: rgba(8,8,8,0.85);
+      color: #f5f0eb;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.6rem;
+      cursor: grab;
+      touch-action: none;
+    }
+    body.comp-crop-mode .dev-move-handle { display: block; }
+    .gallery figure.swap-source { opacity: 0.5; }
+    .gallery figure.swap-target { outline: 3px solid #c9a96e; outline-offset: -3px; }
+    @media print { .dev-move-handle { display: none !important; } }
     body.comp-dragging,
     body.comp-dragging * { cursor: grabbing !important; }
 
@@ -501,8 +521,8 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261210-2"></script>
-  <script src="comp-layout.js?v=20261210-2"></script>
-  <script src="comp-card.js?v=20261210-2"></script>
+  <script src="config.js?v=20261211-6"></script>
+  <script src="comp-layout.js?v=20261211-1"></script>
+  <script src="comp-card.js?v=20261211-1"></script>
 </body>
 </html>

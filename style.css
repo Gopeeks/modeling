@@ -744,6 +744,17 @@ footer {
 }
 .mobile-menu a:hover { color: var(--gold); opacity: 1; }
 
+/* ── NAV: bold menu links ── */
+.nav-links a { font-weight: 600; }
+
+/* ── NAV over the light hero photo: dark text until the page scrolls ── */
+#nav:not(.scrolled) .nav-links a,
+#nav:not(.scrolled) .nav-name { color: var(--black); }
+#nav:not(.scrolled) .nav-links a { opacity: 0.85; }
+#nav:not(.scrolled) .nav-links a:hover { opacity: 1; }
+#nav:not(.scrolled) .nav-toggle span { background: var(--black); }
+#nav .nav-toggle.open span { background: var(--white); } /* menu overlay is dark */
+
 /* ── NAV: keep five links on one line on medium screens ── */
 .nav-name, .nav-links a { white-space: nowrap; }
 @media (max-width: 1100px) and (min-width: 769px) {
