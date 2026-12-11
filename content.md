@@ -91,13 +91,11 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 - file: photos/IMG_9164.jpg   size: normal
 - file: photos/IMG_9179.jpg   size: tall
 - file: photos/IMG_9214_bright.jpg   size: normal
-- file: photos/IMG_9249.jpg   size: wide
 - file: photos/IMG_9254.jpg   size: normal
 - file: photos/IMG_9255.jpg   size: tall
 - file: photos/IMG_9263.jpg   size: normal
 - file: photos/IMG_9270.jpg   size: normal
 - file: photos/IMG_9276.jpg   size: wide
-- file: photos/IMG_9279.jpg   size: normal
 - file: photos/IMG_9282.jpg   size: normal
 ```
 

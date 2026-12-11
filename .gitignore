@@ -3,3 +3,9 @@ original-res-photos/
 .DS_Store
 __pycache__/
 .claude/
+
+# kept on this computer only, never published
+high-res photos/
+Extra photos for website/
+Comp card photos/
+removed-photos/
