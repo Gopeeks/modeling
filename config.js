@@ -35,24 +35,29 @@ const SITE = {
       photoIndices: [0, 1, 2, 3, 4, 5, 6, 7],
     },
     {
+      handle: "@aaditisingh",
+      url: "https://instagram.com/aaditisingh",
+      photoIndices: [28, 29],
+    },
+    {
       handle: "@it_me___jp",
       url: "https://instagram.com/it_me___jp",
-      photoIndices: [8, 9, 10, 11, 20, 21, 26, 27, 28, 29, 30],
+      photoIndices: [8, 9, 10, 11, 18, 19, 24, 25, 26, 27],
     },
     {
       handle: "@photosbykundan",
       url: "https://instagram.com/photosbykundan",
-      photoIndices: [13, 14, 15, 18, 19],
+      photoIndices: [13, 14, 15, 17],
     },
     {
       handle: "@studiomonae",
       url: "https://instagram.com/studiomonae",
-      photoIndices: [22, 25, 31],
+      photoIndices: [20, 23],
     },
     {
       handle: "@bobbyzphotographer",
       url: "https://instagram.com/bobbyzphotographer",
-      photoIndices: [24, 32, 23, 33],
+      photoIndices: [22, 21],
     },
   ],
 
@@ -115,7 +120,7 @@ const SITE = {
     { file: "photos/digitals/DSC00495.jpg" },
     { file: "photos/digitals/DSC00486.jpg" },
     { file: "photos/digitals/DSC00470.jpg", stretch: true },
-    { file: "photos/digitals/DSC00521.jpg" },
+    { file: "photos/digitals/DSC00521.jpg", pos: "50% 22%" },
     { file: "photos/digitals/DSC00467.jpg", pos: "50% 0%" },
     { file: "photos/digitals/DSC00490.jpg" },
   ],
@@ -139,11 +144,9 @@ const SITE = {
     { file: "photos/5.jpeg",         size: "normal", pos: "42% 27%" },
     { file: "photos/IMG_9151.jpg",   size: "tall",   pos: "78% 45%" },
     { file: "photos/IMG_9179.jpg",   size: "normal", pos: "center 12%" },
-    { file: "photos/IMG_9214.jpg",   size: "tall",   pos: "center 12%" },
-    { file: "photos/IMG_9249.jpg",   size: "normal", pos: "center 11%" },
+    { file: "photos/IMG_9214_bright.jpg",   size: "tall",   pos: "center 12%" },
     { file: "photos/IMG_9254.jpg",   size: "normal", pos: "center 14%" },
     { file: "photos/IMG_9263.jpg",   size: "tall",   pos: "center 21%" },
-    { file: "photos/IMG_9279.jpg",   size: "normal", pos: "center 14%" },
     { file: "photos/IMG_3459.JPG",     size: "normal", pos: "center 8%" },
     { file: "photos/IMG_3460.JPG",     size: "tall",   pos: "center 10%" },
     { file: "photos/IMG_6937.JPG",     size: "normal", pos: "center 12%" },
@@ -152,8 +155,9 @@ const SITE = {
     { file: "photos/IMG_6940.JPG",     size: "tall",   pos: "center 10%" },
     { file: "photos/IMG_3442.JPG",     size: "normal", pos: "center 12%" },
     { file: "photos/IMG_3457.JPG",     size: "normal", pos: "center 12%" },
-    { file: "photos/IMG_3461.JPG",     size: "normal", pos: "center 10%" },
     { file: "photos/IMG_3462.JPG",     size: "normal", pos: "center 10%" },
     { file: "photos/IMG_6964.JPG",     size: "normal", pos: "center 12%" },
+    { file: "photos/digitals/DSC00479.jpg", size: "wide", pos: "center 30%" },  // digitals #1 (@aaditisingh)
+    { file: "photos/digitals/DSC00464.jpg", size: "tall", pos: "center 20%" },  // digitals #2 (@aaditisingh)
   ],
 };

@@ -90,7 +90,7 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 - file: photos/IMG_9151.jpg   size: normal
 - file: photos/IMG_9164.jpg   size: normal
 - file: photos/IMG_9179.jpg   size: tall
-- file: photos/IMG_9214.jpg   size: normal
+- file: photos/IMG_9214_bright.jpg   size: normal
 - file: photos/IMG_9249.jpg   size: wide
 - file: photos/IMG_9254.jpg   size: normal
 - file: photos/IMG_9255.jpg   size: tall
@@ -99,6 +99,13 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 - file: photos/IMG_9276.jpg   size: wide
 - file: photos/IMG_9279.jpg   size: normal
 - file: photos/IMG_9282.jpg   size: normal
+```
+
+Digitals by @aaditisingh, shown between Chris's and JP's photos (order is set in `grid-layout.js`):
+
+```
+- file: photos/digitals/DSC00479.jpg   size: wide
+- file: photos/digitals/DSC00464.jpg   size: tall
 ```
 
 ---
