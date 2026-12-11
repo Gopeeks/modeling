@@ -126,9 +126,9 @@ Photo files and crops live in `comp-layout.js` (saved from dev mode).
 
 ```
 #0 top-left:     photos/comp/DSC00479.jpg   (zoomed 1.3×)
-#1 top-right:    photos/comp/DSC00490.jpg   (zoomed 1.1×)
-#2 bottom-left:  photos/comp/DSC00486.jpg   (zoomed 1.17×)
-#3 bottom-right: photos/comp/DSC00467.jpg
+#1 top-right:    photos/comp/DSC00490.jpg   (zoomed 1.25×)
+#2 bottom-left:  photos/comp/DSC00486.jpg   (zoomed 1.25×)
+#3 bottom-right: photos/comp/DSC00470.jpg
 ```
 
 ## Footer

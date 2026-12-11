@@ -91,6 +91,7 @@ const SITE = {
   // ── Comp card (single page, 2×2 grid)
   compPhotoPool: [
     "photos/comp/DSC00467.jpg",
+    "photos/comp/DSC00470.jpg",
     "photos/comp/DSC00475.jpg",
     "photos/comp/DSC00479.jpg",
     "photos/comp/DSC00486.jpg",
@@ -101,9 +102,9 @@ const SITE = {
   ],
   compPhotos: [
     { file: "photos/comp/DSC00479.jpg", pos: "50% 35%", zoom: 1.3 },
-    { file: "photos/comp/DSC00490.jpg", pos: "50% 100%", zoom: 1.1 },
-    { file: "photos/comp/DSC00486.jpg", pos: "50% 100%", zoom: 1.17 },
-    { file: "photos/comp/DSC00467.jpg", pos: "50% 55%" },
+    { file: "photos/comp/DSC00490.jpg", pos: "50% 88%", zoom: 1.25 },
+    { file: "photos/comp/DSC00486.jpg", pos: "50% 93%", zoom: 1.25 },
+    { file: "photos/comp/DSC00470.jpg", pos: "50% 100%" },
   ],
 
   // ── Digitals page (digitals.html)
