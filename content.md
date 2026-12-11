@@ -125,10 +125,10 @@ One letter-size page: header, 2×2 photos, measurements.
 Photo files and crops live in `comp-layout.js` (saved from dev mode).
 
 ```
-#0 top-left:     photos/comp/DSC00467.jpg
-#1 top-right:    photos/comp/DSC00510_crop.jpg   (pre-cropped from the original)
-#2 bottom-left:  photos/comp/DSC00521.jpg
-#3 bottom-right: photos/comp/DSC00475.jpg
+#0 top-left:     photos/comp/DSC00479.jpg   (zoomed 1.3×)
+#1 top-right:    photos/comp/DSC00490.jpg   (zoomed 1.1×)
+#2 bottom-left:  photos/comp/DSC00486.jpg   (zoomed 1.17×)
+#3 bottom-right: photos/comp/DSC00467.jpg
 ```
 
 ## Footer

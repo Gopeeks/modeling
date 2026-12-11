@@ -92,15 +92,18 @@ const SITE = {
   compPhotoPool: [
     "photos/comp/DSC00467.jpg",
     "photos/comp/DSC00475.jpg",
+    "photos/comp/DSC00479.jpg",
+    "photos/comp/DSC00486.jpg",
+    "photos/comp/DSC00490.jpg",
     "photos/comp/DSC00510.jpg",
     "photos/comp/DSC00510_crop.jpg",
     "photos/comp/DSC00521.jpg",
   ],
   compPhotos: [
+    { file: "photos/comp/DSC00479.jpg", pos: "50% 35%", zoom: 1.3 },
+    { file: "photos/comp/DSC00490.jpg", pos: "50% 100%", zoom: 1.1 },
+    { file: "photos/comp/DSC00486.jpg", pos: "50% 100%", zoom: 1.17 },
     { file: "photos/comp/DSC00467.jpg", pos: "50% 55%" },
-    { file: "photos/comp/DSC00510_crop.jpg", pos: "50% 50%" },
-    { file: "photos/comp/DSC00521.jpg", pos: "50% 100%" },
-    { file: "photos/comp/DSC00475.jpg", pos: "50% 50%" },
   ],
 
   // ── Digitals page (digitals.html)
