@@ -103,6 +103,41 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 
 ---
 
+## Digitals Page (digitals.html)
+
+Shown in this order. `wide` = horizontal shot spanning two columns.
+
+```
+photos/digitals/DSC00467.jpg
+photos/digitals/DSC00470.jpg
+photos/digitals/DSC00479.jpg   wide
+photos/digitals/DSC00490.jpg
+photos/digitals/DSC00495.jpg
+photos/digitals/DSC00516.jpg
+photos/digitals/DSC00511.jpg
+photos/digitals/DSC00464.jpg
+photos/digitals/DSC00486.jpg
+photos/digitals/DSC00505.jpg
+photos/digitals/DSC00506.jpg
+photos/digitals/DSC00508.jpg
+photos/digitals/DSC00509.jpg
+photos/digitals/DSC00510.jpg
+photos/digitals/DSC00519.jpg
+photos/digitals/DSC00521.jpg
+```
+
+## Comp Card (comp-card.html)
+
+One letter-size page: header, 2×2 photos, measurements.
+Photo files and crops live in `comp-layout.js` (saved from dev mode).
+
+```
+#0 top-left:     photos/comp/DSC00467.jpg
+#1 top-right:    photos/comp/DSC00510_crop.jpg   (pre-cropped from the original)
+#2 bottom-left:  photos/comp/DSC00521.jpg
+#3 bottom-right: photos/comp/DSC00475.jpg
+```
+
 ## Footer
 
 ```

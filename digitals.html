@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitals | Gopika Nair — Model, New York City</title>
+  <meta name="description" content="Current digitals of Gopika Nair, a New York City model: headshots, waist-up and full-length photos with measurements.">
+  <meta property="og:title" content="Digitals | Gopika Nair — Model, New York City">
+  <meta property="og:description" content="Current digitals and measurements for Gopika Nair, New York City model.">
+  <meta property="og:image" content="https://gopikanair.co/photos/digitals/DSC00467.jpg">
+  <meta property="og:url" content="https://gopikanair.co/digitals.html">
+  <meta property="og:type" content="profile">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gopikanair.co/digitals.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261210-2">
+  <link rel="stylesheet" href="digitals.css?v=20261210-2">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2TZHJKDNQW"></script>
+  <script>
+    window.GA_MEASUREMENT_ID = 'G-2TZHJKDNQW';
+    window.analyticsInitialized = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    function disableAnalytics() {
+      const id = window.GA_MEASUREMENT_ID;
+      window[`ga-disable-${id}`] = true;
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+      gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+    }
+
+    function enableAnalytics() {
+      const id = window.GA_MEASUREMENT_ID;
+      window[`ga-disable-${id}`] = false;
+      gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      if (!window.analyticsInitialized) {
+        gtag('config', id);
+        window.analyticsInitialized = true;
+      }
+    }
+
+    gtag('js', new Date());
+
+    try {
+      const cookieChoice = localStorage.getItem('cookieChoice');
+      if (cookieChoice === 'accepted') enableAnalytics();
+      else disableAnalytics();
+    } catch (error) {
+      disableAnalytics();
+    }
+  </script>
+</head>
+<body class="digitals-page">
+
+  <!-- NAV -->
+  <nav id="nav" class="scrolled">
+    <a class="nav-name visible" id="nav-name" href="index.html"></a>
+    <ul class="nav-links">
+      <li><a href="index.html#portfolio">Portfolio</a></li>
+      <li><a href="index.html#experience">Credits</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="digitals.html" class="active" aria-current="page">Digitals</a></li>
+      <li><a href="comp-card.html" target="_blank">Comp Card</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#portfolio">Portfolio</a>
+    <a href="index.html#experience">Credits</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="digitals.html" aria-current="page">Digitals</a>
+    <a href="comp-card.html" target="_blank">Comp Card</a>
+  </div>
+
+  <main id="digitals">
+    <header class="digitals-header">
+      <p class="section-label">Digitals</p>
+      <h1 id="digitals-name"></h1>
+      <p class="digitals-updated" id="digitals-updated"></p>
+      <dl class="digitals-stats" id="digitals-stats"></dl>
+    </header>
+
+    <section class="digitals-grid" id="digitals-grid" aria-label="Digitals"></section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" aria-label="Close">&times;</button>
+    <button id="lb-prev" aria-label="Previous photo">&#8592;</button>
+    <button id="lb-next" aria-label="Next photo">&#8594;</button>
+    <img id="lb-img" src="" alt="">
+    <div id="lb-thumbs"></div>
+  </div>
+
+  <footer>
+    <p id="footer-location"></p>
+    <p id="footer-text"></p>
+  </footer>
+
+  <script src="config.js?v=20261210-2"></script>
+  <script src="digitals.js?v=20261210-2"></script>
+</body>
+</html>

@@ -24,7 +24,11 @@ config.js         — SINGLE SOURCE OF TRUTH for all site content
 content.md        — human-readable version of config.js (keep in sync)
 dev.py            — local dev server with live reload
 deploy.sh         — git add + commit + push to GitHub Pages
+digitals.html     — Digitals page (+ digitals.css, digitals.js); photos from SITE.digitals
+comp-card.html    — one-page printable comp card (+ comp-card.js, comp-layout.js)
 photos/           — web-optimized images (max 1400px, q80 JPEG)
+photos/digitals/  — digitals (1600px, q82)
+photos/comp/      — comp card photos (high-res, 3600px q85, for print and crop)
 gopika-portfolio/ — original raw files, gitignored, never commit
 ```
 
@@ -47,7 +51,22 @@ SITE.email         // contact email
 SITE.instagram     // full Instagram URL
 SITE.linkedin      // full LinkedIn URL
 SITE.photos        // array of { file, size, pos } — see below
+SITE.digitals      // Digitals page: array of { file, wide?, pos? } in display order
+SITE.digitalsUpdated // optional, e.g. "December 2026" — shows "Updated …" under the title (currently unset)
+SITE.compPhotos    // comp card defaults; comp-layout.js (saved from dev mode) overrides
 ```
+
+### Comp card cropping
+On localhost, Crop Mode lets you click a comp photo, drag to reposition and
+scroll (or use the Zoom slider) to zoom, then Edit → Save writes `comp-layout.js`.
+Browser zoom softens photos, so for a final tight crop, cut the crop from the
+original in Downloads into a new file (e.g. `DSC00510_crop.jpg`) and set zoom back to 1.
+The current source photos have limited real detail, so keep crops gentle (≈1.35× max).
+
+### Cache-busting
+Pages load scripts/CSS with `?v=YYYYMMDD-N`. Bump it in `index.html`,
+`comp-card.html` and `digitals.html` whenever those files change, or returning
+visitors may see old content.
 
 ### Photo entries
 ```js

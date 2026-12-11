@@ -744,6 +744,14 @@ footer {
 }
 .mobile-menu a:hover { color: var(--gold); opacity: 1; }
 
+/* ── NAV: keep five links on one line on medium screens ── */
+.nav-name, .nav-links a { white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 769px) {
+  #nav, #nav.scrolled { padding-left: 2rem; padding-right: 2rem; }
+  .nav-links { gap: 1.4rem; }
+  .nav-links a { letter-spacing: 0.15em; }
+}
+
 /* ── RESPONSIVE: TABLET ── */
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 240px; }
