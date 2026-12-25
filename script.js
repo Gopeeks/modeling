@@ -25,14 +25,14 @@ SITE.experience.forEach(({ credit, detail }) => {
 });
 
 const photographerLinks = document.getElementById('photographer-links');
-SITE.photographerCredits.forEach(({ handle, url, photoIndices }) => {
+SITE.photographerCredits.forEach(({ handle, url, photoIndices, photosUrl }) => {
   const nameEl = url
     ? `<a class="photographer-name photographer-name-link" href="${url}" target="_blank" rel="noopener">${handle}</a>`
     : `<span class="photographer-name">${handle}</span>`;
   photographerLinks.innerHTML += `
     <div class="photographer-item">
       ${nameEl}
-      <a class="photographer-photos-link" href="#portfolio" data-photographer="${handle}" data-photo-indices="${photoIndices.join(',')}">Photos</a>
+      <a class="photographer-photos-link" href="${photosUrl || '#portfolio'}" data-photographer="${handle}" data-photo-indices="${photoIndices.join(',')}">Photos</a>
     </div>`;
 });
 
@@ -1197,6 +1197,7 @@ document.addEventListener('click', (e) => {
 photographerLinks.addEventListener('click', (e) => {
   const link = e.target.closest('.photographer-photos-link');
   if (!link) return;
+  if (link.getAttribute('href') !== '#portfolio') return; // photos live on another page
 
   e.preventDefault();
   const nextHandle = activePhotographerFilter === link.dataset.photographer ? null : link.dataset.photographer;

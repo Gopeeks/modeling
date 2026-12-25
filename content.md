@@ -99,12 +99,7 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 - file: photos/IMG_9282.jpg   size: normal
 ```
 
-Digitals by @aaditisingh, shown between Chris's and JP's photos (order is set in `grid-layout.js`):
-
-```
-- file: photos/digitals/DSC00479.jpg   size: wide
-- file: photos/digitals/DSC00464.jpg   size: tall
-```
+Digitals are not in the homepage gallery; they only appear on the Digitals page below. The @aaditisingh credit links there.
 
 ---
 

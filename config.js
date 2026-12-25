@@ -37,7 +37,8 @@ const SITE = {
     {
       handle: "@aaditisingh",
       url: "https://instagram.com/aaditisingh",
-      photoIndices: [28, 29],
+      photoIndices: [],
+      photosUrl: "digitals.html",  // her photos are on the Digitals page
     },
     {
       handle: "@it_me___jp",
@@ -157,7 +158,5 @@ const SITE = {
     { file: "photos/IMG_3457.JPG",     size: "normal", pos: "center 12%" },
     { file: "photos/IMG_3462.JPG",     size: "normal", pos: "center 10%" },
     { file: "photos/IMG_6964.JPG",     size: "normal", pos: "center 12%" },
-    { file: "photos/digitals/DSC00479.jpg", size: "wide", pos: "center 30%" },  // digitals #1 (@aaditisingh)
-    { file: "photos/digitals/DSC00464.jpg", size: "tall", pos: "center 20%" },  // digitals #2 (@aaditisingh)
   ],
 };
