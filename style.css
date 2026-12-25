@@ -83,6 +83,13 @@ body {
   animation: heroZoom 8s ease-out forwards;
   will-change: transform;
 }
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
 @keyframes heroZoom {
   to { transform: scale(1.12); }
 }
@@ -808,4 +815,46 @@ footer {
 @media (max-width: 430px) {
   .hero-name { font-size: clamp(3.5rem, 18vw, 6rem); }
   .grid { grid-auto-rows: 160px; }
+}
+
+/* ── About */
+#about {
+  padding: 7rem 2rem 2rem;
+  background: var(--black);
+}
+.about-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.about-name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  color: var(--white);
+  margin: 1rem 0 1.6rem;
+  letter-spacing: 0.02em;
+}
+.about-name span {
+  font-style: italic;
+  color: var(--gold);
+}
+.about-body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: rgba(245,240,235,0.78);
+}
+.about-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: rgba(245,240,235,0.6);
+  margin-top: 1.4rem;
+}
+@media (max-width: 768px) {
+  #about { padding: 5rem 1.5rem 1rem; }
+  .about-name span { display: block; margin-top: 0.3rem; font-size: 0.8em; }
 }

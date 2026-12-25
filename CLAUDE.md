@@ -77,6 +77,23 @@ shows; each drop saves that photo's `pos` into `config.js` (via `/save-digitals-
 On the comp card, in Crop Mode, drag a photo's **⇄ Move** handle onto another photo
 to swap them (saved to `comp-layout.js`).
 
+### Text in index.html (for search engines)
+The homepage's main text (name, tagline, About bio, brand credits, contact,
+footer) is also written directly into `index.html`, so Google can read it without
+running JavaScript. `script.js` still overwrites it from `config.js` on load.
+**When you change that text in `config.js`, change it in `index.html` too.**
+
+### Hero image sizes
+The hero is an `<img srcset>` in `index.html` using `photos/hero/<name>-<width>.jpg`
+(1000/1600/2400/3200 wide, made from the full-res original in `high-res photos/`).
+Browsers pick the size they need: big/Retina monitors get 3200, phones 1600–2400.
+To change the hero: export those four widths from the original, update
+`SITE.heroImage` and the `srcset`/preload in `index.html`.
+
+### Private folders
+`high-res photos/`, `Extra photos for website/`, `Comp card photos/` and
+`removed-photos/` are gitignored: they stay on this computer and are never published.
+
 ### Cache-busting
 Pages load scripts/CSS with `?v=YYYYMMDD-N`. Bump it in `index.html`,
 `comp-card.html` and `digitals.html` whenever those files change, or returning

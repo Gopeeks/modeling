@@ -15,31 +15,21 @@ tagline:  Model & Creative
 
 ## Hero Section
 
-The big full-screen image at the top.
+The big full-screen image at the top. Sizes for every screen are in photos/hero/.
 
 ```
-hero_image: photos/PGN_5848.jpg
+hero_image: photos/PGN_6062.jpg   (photos/hero/PGN_6062-1000/1600/2400/3200.jpg)
 ```
 
 ---
 
 ## About Section
 
+Shown between the gallery and Credits (the "Every frame…" line was removed). Also written into index.html for search engines.
+
 ```
-about_image: photos/PGN_5921.jpg
-
-about_heading:
-  Presence.
-  Emotion.
-  Story.
-
-about_body:
-  Every frame is a conversation. I bring authenticity, elegance, and
-  intention to every shoot — whether editorial, commercial, or artistic.
-  Based in the US, available worldwide.
-
-about_cta_text:  Work Together
-about_cta_link:  #contact
+bio:
+  Gopika Nair is a 5'9" South Asian model based in New York City, where she lives with her Yorkie, Twix. Originally from California, she works across editorial, commercial, beauty and lifestyle.
 ```
 
 ---
@@ -57,7 +47,7 @@ contact_body:
 email:     gopiikanaiir@gmail.com
 
 instagram: https://instagram.com/gopeeks
-linkedin:  https://linkedin.com/in/yourhandle
+linkedin:  (not shown on this site)
 ```
 
 ---
@@ -99,7 +89,7 @@ Each entry has a `file` and optional `size`: `normal` | `tall` | `wide`
 - file: photos/IMG_9282.jpg   size: normal
 ```
 
-Digitals are not in the homepage gallery; they only appear on the Digitals page below. The @aaditisingh credit links there.
+Digitals are not in the homepage gallery; they only appear on the Digitals page below.
 
 ---
 

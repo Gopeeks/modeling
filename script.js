@@ -1,6 +1,21 @@
 // ── Apply config to page
 document.getElementById('nav-name').textContent     = SITE.name;
-document.getElementById('hero-bg').style.backgroundImage = `url('${SITE.heroImage}')`;
+// Hero: the <img> in index.html carries the sizes (photos/hero/<name>-<width>.jpg).
+// Only rebuild it if config.js names a different hero photo.
+(() => {
+  const img = document.getElementById('hero-img');
+  const base = SITE.heroImage.replace(/^photos\//, 'photos/hero/').replace(/\.[a-z]+$/i, '');
+  if (!img || img.getAttribute('src').startsWith(base + '-')) return;
+  const widths = SITE.heroWidths || [];
+  if (widths.length) {
+    img.srcset = widths.map(w => `${base}-${w}.jpg ${w}w`).join(', ');
+    img.src = `${base}-${widths[Math.min(1, widths.length - 1)]}.jpg`;
+  } else {
+    img.removeAttribute('srcset');
+    img.src = SITE.heroImage;
+  }
+})();
+if (SITE.bio) document.getElementById('about-bio').textContent = SITE.bio;
 document.getElementById('hero-tagline').textContent = SITE.tagline;
 document.getElementById('hero-name').textContent    = SITE.name;
 
@@ -11,11 +26,17 @@ emailEl.textContent = 'Email';
 emailEl.href = `mailto:${SITE.email}`;
 document.getElementById('social-instagram').textContent = 'Instagram';
 document.getElementById('social-instagram').href       = SITE.instagram;
+const linkedinEl = document.getElementById('social-linkedin');
+if (linkedinEl) {
+  if (SITE.linkedin && !/yourhandle/.test(SITE.linkedin)) linkedinEl.href = SITE.linkedin;
+  else linkedinEl.remove();
+}
 document.getElementById('footer-text').textContent     = SITE.footerText;
 document.getElementById('footer-location').textContent = SITE.location;
 
 // ── Build experience section
 const expList = document.getElementById('experience-list');
+expList.innerHTML = '';
 SITE.experience.forEach(({ credit, detail }) => {
   expList.innerHTML += `
     <div class="experience-item">

@@ -11,6 +11,11 @@ const SITE = {
 
   // ── Hero (full-screen image at the top)
   heroImage: "photos/PGN_6062.jpg",
+  // sizes made from the full-res original into photos/hero/<name>-<width>.jpg
+  heroWidths: [1000, 1600, 2400, 3200],
+
+  // ── Bio (About section; also written into index.html for search engines)
+  bio: `Gopika Nair is a 5'9" South Asian model based in New York City, where she lives with her Yorkie, Twix. Originally from California, she works across editorial, commercial, beauty and lifestyle.`,
 
   // ── Experience
   experience: [
@@ -33,12 +38,6 @@ const SITE = {
       handle: "@chris_dobey",
       url: "https://instagram.com/chris_dobey",
       photoIndices: [0, 1, 2, 3, 4, 5, 6, 7],
-    },
-    {
-      handle: "@aaditisingh",
-      url: "https://instagram.com/aaditisingh",
-      photoIndices: [],
-      photosUrl: "digitals.html",  // her photos are on the Digitals page
     },
     {
       handle: "@it_me___jp",
@@ -86,7 +85,7 @@ const SITE = {
   contactBody: "Available for editorial, commercial, and artistic collaborations.",
   email:     "gopiikanaiir@gmail.com",
   instagram: "https://instagram.com/gopeeks",
-  linkedin:  "https://linkedin.com/in/yourhandle",
+  linkedin:  "",  // left empty on purpose: no LinkedIn link on the modeling site
 
   // ── Location
   location: "New York City & San Francisco Bay Area",
